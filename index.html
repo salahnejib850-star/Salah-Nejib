@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="google-site-verification" content="8vVfpssUxzTwk8yxWrmpteVLQDSvXtFi3DxhR9DhiJo" />
 <link rel="canonical" href="https://hanna-salma-app.vercel.app/">
 <meta property="og:url" content="https://hanna-salma-app.vercel.app/">
-<meta property="og:title" content="حنايتي - Hinayati">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>حنايتي</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#faf6f1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Hannayti (حنايتي) تطبيق يجمع الحنّايات: اعثري على حنّاية للمنزل أو الصالون وتواصلي معها عبر واتساب أو الهاتف.">
+<meta name="application-name" content="Hannayti">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hannayti">
+<meta property="og:title" content="Hannayti | حنايتي">
+<meta property="og:description" content="Hannayti (حنايتي) تطبيق يجمع الحنّايات: اعثري على حنّاية للمنزل أو الصالون وتواصلي معها عبر واتساب أو الهاتف.">
+<meta property="og:image" content="https://hanna-salma-app.vercel.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Hannayti", "alternateName": ["حنايتي", "Hannayti App"], "url": "https://hanna-salma-app.vercel.app/"}, {"@type": "WebApplication", "name": "Hannayti", "alternateName": "حنايتي", "url": "https://hanna-salma-app.vercel.app/", "description": "Hannayti (حنايتي) تطبيق يجمع الحنّايات: اعثري على حنّاية للمنزل أو الصالون وتواصلي معها عبر واتساب أو الهاتف.", "image": "https://hanna-salma-app.vercel.app/og-card.png", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android, iOS, Web", "inLanguage": ["ar", "fr", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MRU"}}]}</script>
+<title>Hannayti | حنايتي - حنّايات للمنزل والصالون</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#faf6f1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#12100f;--tx:#ece6df;--mu:#968d86;--go:#1c1a1f;--a:.03;--ln:#ffffff26;color-scheme:dark}
 :root[data-t=light]{--bg:#f3eee7;--tx:#241d18;--mu:#766b62;--go:#1c1a1f;--ln:#0000001f;color-scheme:light}
@@ -79,6 +89,7 @@ header .logo{filter:drop-shadow(0 3px 6px #a34a3240)}
 .logo{color:var(--ac)}.latin{font:italic 600 15px Georgia,serif;letter-spacing:3px;color:var(--ac);direction:ltr;text-align:center}h1 .latin{display:block;text-align:start;direction:rtl}
 h1 .latin{margin-top:6px}h1+.latin{margin-top:8px}h1{line-height:1.3}
 </style></head><body>
+<noscript><h1>Hannayti - حنايتي</h1><p>Hannayti (حنايتي) تطبيق يجمع الحنّايات: اعثري على حنّاية للمنزل أو الصالون وتواصلي معها عبر واتساب أو الهاتف.</p></noscript>
 <div id="deco" aria-hidden="true"><i style="top:17%;left:6%;transform:rotate(-20deg)">🌿</i><i style="top:34%;left:82%;transform:rotate(10deg)">🌸</i><i style="top:52%;left:12%;transform:rotate(0deg)">✨</i><i style="top:66%;left:74%;transform:rotate(-8deg)">🪷</i><i style="top:82%;left:18%;transform:rotate(25deg)">🌿</i><i style="top:9%;left:60%;transform:rotate(0deg)">🌸</i></div><div id="app"></div><div id="pop"></div><div id="to" class="g"></div>
 <input type="file" id="fi" hidden><input type="file" id="pm" accept="image/*,video/*,audio/*" hidden><input type="file" id="rc" accept="image/*" hidden>
 <script>
@@ -104,10 +115,10 @@ const sw=k=>`<button class="sw ${S[k]?'on':''}" role="switch" aria-checked="${!!
 const seg=(k,l)=>l.map(([v,n])=>b(`opt:${k}:${v}`,n,S[k]==v?'on':'')).join('');
 const unread=()=>S.notes.filter(n=>!n.read).length;
 function view(){
-if(!S.user)return`<div class="c">${logo('big')}<h1 dir="ltr">حنايتي</h1><div class="latin">Hinayati</div><div class="langs">${seg('lang',[['ar','العربية'],['fr','Français'],['en','English']])}</div></div><div class="g login"><input id="mail" maxlength="20" placeholder="${t('name')}">${inp('pass','password')}${b('login',t('login'),'on')}${b('new',t('new'))}${b('guest',t('guest'))}${b('forgot',t('forgot'),'link')}</div><p class="mu c" dir="ltr" style="margin-top:16px">Made by Salma.nejib.650</p>`;
+if(!S.user)return`<div class="c">${logo('big')}<h1 dir="ltr">حنايتي</h1><div class="latin">Hannayti</div><div class="langs">${seg('lang',[['ar','العربية'],['fr','Français'],['en','English']])}</div></div><div class="g login"><input id="mail" maxlength="20" placeholder="${t('name')}">${inp('pass','password')}${b('login',t('login'),'on')}${b('new',t('new'))}${b('guest',t('guest'))}${b('forgot',t('forgot'),'link')}</div><p class="mu c" dir="ltr" style="margin-top:16px">Made by Salma.nejib.650</p>`;
 if(V=='chat'){const p=S.people[P];return`<header class="g">${b('go:home',ic('back'),'i')}<div class="av" data-a="prof">${ic('user')}</div><div class="gr" data-a="prof" role="button"><b>${esc(p[0])}</b><div class="mu" dir="ltr">${p[1]&&esc(p[1])}</div></div>${b('go:book',ic('book'),'i')}</header>${calls(P)}${(S.msgs[P]||[]).map((m,n)=>`<div class="m ${m.in?'':'me'} ${m.i?'pic':''}" data-a="menu:${n}">${m.del?`<span class="gone">${t('gone')}</span>`:m.pay?receipt(m):m.i?`<img src="${m.i}" alt="">`:m.au?voice(m,n):m.rq?t('r'+m.rq):m.in?t('demo'):esc(m.x)}<small>${m.h}</small></div>`).join('')}<div style="height:${EM?190:30}px"></div>
 <div class="bar g r" style="flex-wrap:wrap">${EM?`<div id="em">${[...'😀😂🥰😍😊😉😎🤩🥳😢😭😡🤔🤗👍👏🙏🤝💪👋🔥✨🎉💯🌿🌸🌹💐💅🤲💛🤎'].map(e=>b('em:'+e,e)).join('')}</div>`:''}${b('emo',ic('smile'),'i')}${rec?`<span id="rt">● ${mmss((Date.now()-T0)/1000)}</span>${b('cancel','✕','i')}`:''}<input id="type" class="gr" style="width:40px;flex:1;${rec?'display:none':''}" placeholder="${t('type')}">${b('img',ic('img'),'i')}${b('mic',ic('mic'),'i'+(rec?' on':''))}${b('send',ic('send'),'i on')}</div>`}
-let h=`<header>${logo()}<h1 dir="${V=='home'?'ltr':'auto'}">${V=='home'?'حنايتي <small class="latin">Hinayati</small>':t(V)}</h1>${V=='home'?b('join',ic('plus'),'i on'):''}${b('bell',ic('bell')+(unread()?`<b class="on" style="position:absolute;top:-4px;right:-4px;border-radius:20px;font-size:11px;padding:0 6px">${unread()}</b>`:''),'i')}</header>`;
+let h=`<header>${logo()}<h1 dir="${V=='home'?'ltr':'auto'}">${V=='home'?'حنايتي <small class="latin">Hannayti</small>':t(V)}</h1>${V=='home'?b('join',ic('plus'),'i on'):''}${b('bell',ic('bell')+(unread()?`<b class="on" style="position:absolute;top:-4px;right:-4px;border-radius:20px;font-size:11px;padding:0 6px">${unread()}</b>`:''),'i')}</header>`;
 if(V=='home'){h+=`<input id="q" type="search" placeholder="${t('find')}" value="${esc(Q)}"><div class="tabs">${b('tab:all',t('art'),H=='all'?'on':'')}${b('tab:mine',t('added2'),H=='mine'?'on':'')}</div>`;
 if(H=='all')h+=all().map(q=>`<div class="g r item" data-n="${esc((q.n+' '+(q.city||'')+' '+t(q.kind)).toLowerCase())}" data-a="bk:${q.ph}"><div class="av">${ic('user')}</div><div class="gr"><b>${esc(q.n)}</b>${isMe(q.ph)?` <small class="okd">★ ${t('mine')}</small>`:''}<div class="mu">${t(q.kind)}${q.city?' · '+esc(q.city):''}</div><div class="mu">${t(q.plan)}</div></div>${isMe(q.ph)?'':S.people.some(p=>p[1]==q.ph)?`<span class="okd">${t('added')}</span>`:b('addart:'+q.ph,t('addme'),'on')}</div>`).join('');
 else h+=S.people.map((p,i)=>[p,i]).filter(([p,i])=>mine().includes(i)).sort((x,y)=>!!flag(y[1]).pin-!!flag(x[1]).pin).map(([p,i])=>`<div class="g r item" data-n="${esc(p[0].toLowerCase())}" data-a="card:${i}"><div class="av">${ic('user')}</div><div class="gr"><b>${esc(p[0])}</b> ${flag(i).pin?ic('pin'):''}${flag(i).mute?ic('mute'):''}<div class="mu">${esc(loc(p))}</div></div><button class="more" data-a="card:${i}" aria-label="⋮">⋮</button></div>`).join('')||`<p class="c mu">${t('first')}</p>`}
