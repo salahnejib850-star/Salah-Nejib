@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
+<meta name="google-site-verification" content="8vVfpssUxzTwk8yxWrmpteVLQDSvXtFi3DxhR9DhiJo" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>حنايتي</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#faf6f1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
@@ -113,7 +114,7 @@ if(V=='book')h+=(L.length?`<div class="g"><button id="who" data-a="pick" style="
 if(V=='set')h+=`<div class="g"><h2>${t('look')}</h2>${row(t('lang'),seg('lang',[['ar','العربية'],['fr','Français'],['en','English']]))}${row(t('glow'),sw('glow'))}${row(t('compact'),sw('compact'))}</div>
 <div class="g"><h2>${t('gen')}</h2>${row(t('vib'),sw('vib'))}${row(t('inst'),b('inst',t('inst'),'on'))}${row(t('acc'),`<span class="mu">${S.user=='g'?t('g'):esc(S.user)}</span>`)}</div>
 <div class="g"><h2>${t('perms')}</h2>${['mic','notif','loc','media'].map(k=>row(t(k),granted(k)?`<span class="okd">✓ ${t('okd')}</span>`:b('perm:'+k,t('allow'),'on'))).join('')}</div>
-<div class="g"><h2>${t('data')}</h2>${row(t('wipe'),b('wipe',t('del')))}${row(t('out'),b('out',t('out')))}${b('nuke',ic('trash')+t('nuke'),'way red')}</div><p class="c mu" dir="ltr">Made by <b>Salma.nejib.650</b> · v1.0</p>`;
+<div class="g"><h2>${t('data')}</h2>${row(t('wipe'),b('wipe',t('del')))}${row(t('out'),b('out',t('out')))}${b('nuke',ic('trash')+t('nuke'),'way red')}</div><p class="c mu" dir="ltr">Made by <b>Salma.nejib.650</b> · v7</p>`;
 return h+`<nav><div class="g">${['home','book','set'].map(k=>b('go:'+k,ic(k)+t(k),V==k?'on':'')).join('')}${b('share',ic('share')+t('share'))}</div></nav>`}
 const isMe=ph=>(S.artists||[])[0]?.ph==ph,all=()=>{const d=S.dir||[],o=(S.artists||[])[0];return o&&!d.some(q=>q.ph==o.ph)?[o,...d]:d},mine=()=>S.people.map((p,i)=>i).filter(i=>S.people[i][3]&&!S.people[i][1].startsWith('+222 00 00 00'));
 function filter(){document.querySelectorAll('.item').forEach(x=>x.style.display=x.dataset.n.includes(Q.trim().toLowerCase())?'':'none')}
@@ -269,6 +270,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.data
 addEventListener('online',sync);addEventListener('offline',offline);
 async function diagnose(){const F=['manifest.json','sw.js','icon-192.png','icon-512.png'],ok=await Promise.all(F.map(f=>fetch(f+'?check='+Date.now(),{cache:'no-store'}).then(x=>x.ok&&!(x.headers.get('content-type')||'').includes('text/html')).catch(()=>false)));sheet(`<h2 class="c">${t('diag')}</h2>`+F.map((f,i)=>row(`<span dir="ltr">${f}</span>`,ok[i]?`<span class="okd">✓ ${t('present')}</span>`:`<b style="color:#d93038">✕ ${t('miss')}</b>`)).join('')+`<p class="mu c">${t('how')}</p>`)}
 let IP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){const had=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload()})}
 draw(1);refresh();sync();
 </script></body></html>
