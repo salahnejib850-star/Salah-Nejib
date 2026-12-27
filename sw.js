@@ -1,4 +1,4 @@
-const C='hannayti-v8';
+const C='hannayti-v10';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(['./','index.html','manifest.json','icon-192.png','icon-512.png'].map(f=>c.add(new Request(f,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // pages: network first (updates show at once), saved copy after 3 s or when offline
