@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl" translate="no" class="notranslate"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__ip=e;window.draw&&window.draw()});addEventListener('appinstalled',()=>{window.__ip=null;window.__done=1;window.draw&&window.draw()})</script>
 <meta name="google-site-verification" content="8vVfpssUxzTwk8yxWrmpteVLQDSvXtFi3DxhR9DhiJo" />
 <link rel="canonical" href="https://hanna-salma-app.vercel.app/">
@@ -101,6 +102,7 @@ h1 .latin{margin-top:6px}h1+.latin{margin-top:8px}h1{line-height:1.3}
 .reach{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}.reach a{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:30px;text-decoration:none;font-weight:700;border:1px solid var(--ln);color:inherit}
 .reach a.wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border:0;box-shadow:0 8px 20px #128c7e40}
 .soon{text-align:center;margin:14px 0 4px;padding:16px;border-radius:24px;background:#1fa45a17;color:#14824a}.soon svg{width:46px;height:46px;display:block;margin:0 auto 6px}.soon b{font-size:19px}.soon p{margin-top:6px;line-height:1.8}
+html,body{overscroll-behavior-y:none}#sh>.g{overscroll-behavior:contain}h1:has(.latin){text-align:center}h1 .latin{display:block;text-align:center;direction:ltr}
 </style></head><body>
 <noscript><h1>Hannayti - حنايتي</h1><p>Hannayti (حنايتي) تطبيق يجمع الحنّايات: اعثري على حنّاية للمنزل أو الصالون وتواصلي معها عبر واتساب أو الهاتف.</p></noscript>
 <div id="app"></div><div id="pop"></div><div id="to" class="g"></div>
@@ -285,11 +287,13 @@ const post=async row=>{const c=await session();await api('/rest/v1/requests',{me
 async function send(){keepF();const ph=(S.myph||'').trim();if(!F.loc||!F.henna||ph.replace(/\D/g,'').length<8)return toast(t('fill'));const q=all().find(a=>a.ph==F.ph),local={name:F.name,ph:F.ph,kind:F.kind,henna:F.henna,loc:F.loc,d:now(),status:'wait'};keep();$('#pop').innerHTML='';
 if(SB_URL&&q&&q.owner){try{await post({to_user:q.owner,to_name:q.n,to_phone:q.ph,from_name:S.user=='g'?t('g'):S.user,from_phone:ph,kind:F.kind,henna:F.henna,loc:F.loc});V='book';draw(1)}catch(e){toast(t('offm'))}return}
 (S.reqs||=[]).unshift(local);keep();let n=F.ph.replace(/\D/g,'');if(n.length==8)n='222'+n;location.href='https://wa.me/'+n+'?text='+encodeURIComponent(`${t('sendr')} - ${t(F.kind)} - ${t(F.henna)} - ${F.loc} - ${ph}`)}
-async function pull(){if(!SB_URL||!navigator.onLine||!S.user)return;const c=await session(),rows=await api('/rest/v1/requests?select=*&order=created_at.desc',{},c.t),old=new Map((S.reqs||[]).filter(q=>q.id).map(q=>[q.id,q.status]));
-S.reqs=rows.map(x=>{const inc=x.to_user==c.id,q={id:x.id,in:inc,to:x.to_user,name:inc?x.from_name:x.to_name,ph:inc?x.from_phone:x.to_phone,kind:x.kind,henna:x.henna,loc:x.loc,status:x.status,d:new Date(x.created_at).toLocaleDateString(S.lang),raw:x};const was=old.get(x.id);if(inc&&!was&&x.status=='wait')S.notes.unshift({k:'nnew',n:q.name});if(!inc&&was=='wait'&&x.status!='wait')S.notes.unshift({k:x.status=='ok'?'nok':'nno',n:q.name});return q});keep();if((V=='book'||V=='home')&&!$('#sh')&&document.activeElement?.tagName!='INPUT')draw()}
+async function pull(){if(!SB_URL||!navigator.onLine||!S.user)return;const before=JSON.stringify(S.reqs),unreadBefore=unread(),c=await session(),rows=await api('/rest/v1/requests?select=*&order=created_at.desc',{},c.t),old=new Map((S.reqs||[]).filter(q=>q.id).map(q=>[q.id,q.status]));
+S.reqs=rows.map(x=>{const inc=x.to_user==c.id,q={id:x.id,in:inc,to:x.to_user,name:inc?x.from_name:x.to_name,ph:inc?x.from_phone:x.to_phone,kind:x.kind,henna:x.henna,loc:x.loc,status:x.status,d:new Date(x.created_at).toLocaleDateString(S.lang),raw:x};const was=old.get(x.id);if(inc&&!was&&x.status=='wait')S.notes.unshift({k:'nnew',n:q.name});if(!inc&&was=='wait'&&x.status!='wait')S.notes.unshift({k:x.status=='ok'?'nok':'nno',n:q.name});return q});if(JSON.stringify(S.reqs)==before)return;keep();if(unread()>unreadBefore){const n=S.notes[0];toast(t(n.k)+(n.n?' - '+n.n:''));if(S.vib)navigator.vibrate?.(200)}if(V!='chat'&&!$('#sh')&&document.activeElement?.tagName!='INPUT')draw()}
 async function answer(st,i){const q=S.reqs[i];try{const c=await session();await api('/rest/v1/requests?id=eq.'+q.id,{method:'PATCH',body:JSON.stringify({status:st})},c.t);q.status=st;keep();draw();openReq(i)}catch(e){toast(t('offm'))}}
 async function again(i){const x=S.reqs[i].raw;if(!x)return;$('#pop').innerHTML='';try{await post({to_user:x.to_user,to_name:x.to_name,to_phone:x.to_phone,from_name:x.from_name,from_phone:x.from_phone,kind:x.kind,henna:x.henna,loc:x.loc})}catch(e){toast(t('offm'))}}
-setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},20000);
+let busy;const poll=()=>{if(busy||document.hidden||!navigator.onLine||!S.user||!S.ok)return;busy=1;pull().catch(()=>{}).finally(()=>busy=0)};
+setInterval(poll,3000);document.addEventListener("visibilitychange",poll);addEventListener("focus",poll);
+setInterval(()=>{if(!document.hidden&&S.user&&S.ok&&!$('#sh')&&document.activeElement?.tagName!='INPUT')sync(1)},30000);
 async function signup(){const n=$('#name').value.trim(),m=n.toLowerCase(),p=$('#spass').value;if(!n||n.length>20||p.length<4||p.length>20)return toast(t('bad'));if(S.users[m])return toast(t('exists'));let h=p;try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p)))].join('.')}catch(e){}S.users[m]=h;(S.names||={})[m]=n;keep();$('#pop').innerHTML='';toast(t('made'))}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||e.target.closest('a'))return;const d=el.dataset.a,a=d.split(':')[0],x=d.slice(a.length+1);
 if(a=='new')sheet(`<h2 class="c">${t('signup')}</h2>${inp('name')}<input id="spass" type="password" maxlength="20" placeholder="${t('pass')}">${b('signup',t('login'),'act on')}`,'no');
@@ -312,8 +316,8 @@ const SB_URL='https://ndegvkbrbffsmgcvcvbn.supabase.co',SB_KEY='sb_publishable_z
 const api=async(path,o={},tok)=>{const x=await fetch(SB_URL+path,{...o,headers:{apikey:SB_KEY,...(tok&&{Authorization:'Bearer '+tok}),'Content-Type':'application/json'}});if(!x.ok)throw x.status;return x.status==200||path.startsWith('/auth')?x.json():null};
 let SP;const session=()=>SP||=open_().finally(()=>SP=0);
 async function open_(){const c=S.sb;if(c&&c.exp>Date.now())return c;const j=await api(c?'/auth/v1/token?grant_type=refresh_token':'/auth/v1/signup',{method:'POST',body:JSON.stringify(c?{refresh_token:c.r}:{data:{name:String(S.user=='g'?'ضيف':S.user||'').slice(0,20)}})});S.sb={t:j.access_token,r:j.refresh_token,id:j.user.id,exp:Date.now()+(j.expires_in-60)*1000};if(!c)S.sbName=S.user;keep();return S.sb}
-async function sync(){if(!SB_URL||!navigator.onLine)return;try{const q=(S.artists||[])[0];if(q&&!q.sent){const c=await session();await api('/rest/v1/artists',{method:'POST',body:JSON.stringify({name:q.n,phone:q.ph,city:q.city||'',kind:q.kind,plan:q.plan})},c.t).catch(e=>{if(e!=409)throw e});q.sent=1}
-S.dir=(await api('/rest/v1/artists?select=owner,name,phone,city,kind,plan&order=created_at.desc')).map(a=>({owner:a.owner,n:a.name,ph:a.phone,city:a.city,kind:a.kind,plan:a.plan}));keep();if(V=='home'&&!$('#sh'))draw();await pull()}catch(e){toast(navigator.onLine?t('dberr')+(typeof e=='number'?' '+e:''):t('offm'))}}
+async function sync(quiet){if(!SB_URL||!navigator.onLine)return;try{const q=(S.artists||[])[0];if(q&&!q.sent){const c=await session();await api('/rest/v1/artists',{method:'POST',body:JSON.stringify({name:q.n,phone:q.ph,city:q.city||'',kind:q.kind,plan:q.plan})},c.t).catch(e=>{if(e!=409)throw e});q.sent=1}
+S.dir=(await api('/rest/v1/artists?select=owner,name,phone,city,kind,plan&order=created_at.desc')).map(a=>({owner:a.owner,n:a.name,ph:a.phone,city:a.city,kind:a.kind,plan:a.plan}));keep();if(V=='home'&&!$('#sh'))draw();await pull()}catch(e){if(quiet!==1)toast(navigator.onLine?t('dberr')+(typeof e=='number'?' '+e:''):t('offm'))}}
 async function unpublish(){if(SB_URL&&S.sb){const c=await session();await api('/rest/v1/artists?owner=eq.'+c.id,{method:'DELETE'},c.t)}}
 const offline=()=>sheet(`<div class="lock">${ic('warn')}<p>${t('offt')}</p><p class="mu">${t('offm')}</p></div>${b('retry',t('retry'),'act on')}`);
 window.addEventListener('click',e=>{const el=e.target.closest('[data-a],a.wa');if(!el)return;const a=(el.dataset.a||'wa').split(':')[0];if(!navigator.onLine&&['wa','ans','again','join','reg','addart','fsend','deal','signup','nuke2'].includes(a)){e.preventDefault();e.stopImmediatePropagation();offline()}},true);
