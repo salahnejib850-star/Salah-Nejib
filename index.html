@@ -208,7 +208,7 @@ if(V=='set')h+=`<div class="g"><h2>${t('look')}</h2>${row(t('lang'),seg('lang',[
 <div class="g"><h2>${t('perms')}</h2>${['notif','loc','media'].map(k=>row(t(k),granted(k)?`<span class="okd">✓ ${t('okd')}</span>`:b('perm:'+k,t('allow'),'on'))).join('')}</div>
 <div class="g"><h2>${t('data')}</h2>${row(t('wipe'),b('wipe',t('del')))}${row(t('out'),b('out',t('out')))}${b('nuke',ic('trash')+t('nuke'),'way red')}</div><p class="c mu" dir="ltr">Made by <b>Salma.nejib.650</b> · v7</p>`;
 return h+`<nav><div class="g">${['home','book','set'].map(k=>b('go:'+k,ic(k)+t(k),V==k?'on':'')).join('')}${b('share',ic('share')+t('share'))}</div></nav>`}
-const isMe=ph=>(S.artists||[])[0]?.ph==ph,all=()=>{const d=S.dir||[],o=(S.artists||[])[0];return o?[d.find(q=>q.ph==o.ph)||o,...d.filter(q=>q.ph!=o.ph)]:d},mine=()=>S.people.map((p,i)=>i).filter(i=>S.people[i][3]&&!S.people[i][1].startsWith('+222 00 00 00'));
+const isMe=ph=>(S.artists||[])[0]?.ph==ph,all=()=>{const d=S.dir||[],o=(S.artists||[])[0];return o?[d.find(q=>q.ph==o.ph)||o,...d.filter(q=>q.ph!=o.ph)]:d},mine=()=>S.people.map((p,i)=>i).filter(i=>S.people[i][3]&&!S.people[i][1].startsWith('+222 00 00 00')&&(!S.dir||S.dir.some(q=>q.ph==S.people[i][1])));
 function filter(){document.querySelectorAll('.item').forEach(x=>x.style.display=x.dataset.n.includes(Q.trim().toLowerCase())?'':'none')}
 document.addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;filter()}});
 function menu(n){const m=S.msgs[P][n];if(m.pay)return sheet(`<div class="lock">${ic('warn')}<p>${t('lock')}</p></div>`,'no');const red=(a,k)=>b(a+':'+n,ic('trash')+t(k),'act red');sheet((m.in||m.del?'':red('dall','dall'))+red('dme','dme'),'no')}
